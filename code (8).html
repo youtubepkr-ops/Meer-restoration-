@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Buena Vista Restaurant & Bar – luxury fine dining in New York City. Reserve your table for an exquisite culinary experience." />
+  <title>Buena Vista Restaurant & Bar | NYC Fine Dining</title>
+  <!-- Google Fonts: elegant serif + modern sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600&display=swap" rel="stylesheet" />
+  <!-- Font Awesome for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+  <style>
+    /* ----- CSS VARIABLES & RESET ----- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --deep-charcoal: #1a1817;
+      --warm-gold: #c9a87c;
+      --cream: #f8f2e9;
+      --rich-accent: #b8863a;
+      --text-light: #f5efe8;
+      --text-dark: #1e1c1a;
+      --shadow-gold: rgba(201, 168, 124, 0.25);
+      --font-serif: 'Playfair Display', serif;
+      --font-sans: 'Inter', sans-serif;
+      --transition-smooth: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--cream);
+      color: var(--text-dark);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ----- TYPOGRAPHY ----- */
+    h1, h2, h3, h4 {
+      font-family: var(--font-serif);
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+
+    h2 {
+      font-size: 2.8rem;
+      margin-bottom: 1.5rem;
+      position: relative;
+      display: inline-block;
+    }
+    h2::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -8px;
+      width: 70px;
+      height: 3px;
+      background: var(--warm-gold);
+    }
+    h2.text-center::after {
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    .section-padding {
+      padding: 80px 0;
+    }
+
+    /* ----- BUTTONS ----- */
+    .btn {
+      display: inline-block;
+      padding: 14px 38px;
+      border-radius: 50px;
+      font-weight: 500;
+      text-decoration: none;
+      transition: var(--transition-smooth);
+      border: 1px solid transparent;
+      font-family: var(--font-sans);
+      letter-spacing: 0.03em;
+      cursor: pointer;
+    }
+    .btn-primary {
+      background: var(--warm-gold);
+      color: var(--deep-charcoal);
+      box-shadow: 0 8px 20px rgba(201, 168, 124, 0.3);
+    }
+    .btn-primary:hover {
+      background: #b8925e;
+      transform: translateY(-3px);
+      box-shadow: 0 12px 28px rgba(201, 168, 124, 0.45);
+    }
+    .btn-outline {
+      background: transparent;
+      border-color: var(--cream);
+      color: var(--cream);
+    }
+    .btn-outline:hover {
+      background: var(--cream);
+      color: var(--deep-charcoal);
+      transform: translateY(-3px);
+    }
+    .btn-dark {
+      background: var(--deep-charcoal);
+      color: var(--cream);
+      border-color: var(--deep-charcoal);
+    }
+    .btn-dark:hover {
+      background: #2f2a27;
+      transform: translateY(-3px);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+    }
+
+    /* ----- HEADER / NAV ----- */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+      padding: 18px 0;
+      transition: var(--transition-smooth);
+      background: transparent;
+    }
+    header.scrolled {
+      background: rgba(26, 24, 23, 0.92);
+      backdrop-filter: blur(6px);
+      box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+      padding: 10px 0;
+    }
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .logo {
+      font-family: var(--font-serif);
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--cream);
+      letter-spacing: 0.05em;
+    }
+    .logo span {
+      color: var(--warm-gold);
+    }
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      list-style: none;
+    }
+    .nav-links a {
+      color: var(--cream);
+      text-decoration: none;
+      font-weight: 400;
+      font-size: 0.95rem;
+      letter-spacing: 0.04em;
+      transition: var(--transition-smooth);
+      position: relative;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--warm-gold);
+      transition: 0.3s;
+    }
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+    .nav-links a:hover {
+      color: var(--warm-gold);
+    }
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 6px;
+      cursor: pointer;
+    }
+    .hamburger span {
+      width: 28px;
+      height: 2px;
+      background: var(--cream);
+      transition: var(--transition-smooth);
+    }
+
+    /* ----- HERO ----- */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      background: linear-gradient(135deg, rgba(26,24,23,0.7) 0%, rgba(26,24,23,0.3) 100%), url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1600&q=80') center/cover no-repeat;
+      position: relative;
+      padding-top: 100px;
+    }
+    .hero-content {
+      max-width: 820px;
+      padding: 20px;
+      animation: fadeUp 1.2s ease forwards;
+    }
+    @keyframes fadeUp {
+      0% { opacity: 0; transform: translateY(40px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+    .hero-content h1 {
+      font-size: 4.6rem;
+      color: var(--cream);
+      line-height: 1.1;
+      text-shadow: 0 4px 30px rgba(0,0,0,0.4);
+      margin-bottom: 0.5rem;
+    }
+    .hero-content h1 span {
+      color: var(--warm-gold);
+    }
+    .hero-content p {
+      font-size: 1.3rem;
+      color: rgba(255,245,235,0.85);
+      font-weight: 300;
+      letter-spacing: 0.06em;
+      margin-bottom: 2.2rem;
+      font-family: var(--font-serif);
+      font-style: italic;
+    }
+    .hero-btns {
+      display: flex;
+      gap: 18px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    /* ----- ABOUT ----- */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+    }
+    .about-image img {
+      width: 100%;
+      border-radius: 12px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+      transition: var(--transition-smooth);
+    }
+    .about-image img:hover {
+      transform: scale(1.02);
+    }
+    .about-text p {
+      font-size: 1.1rem;
+      color: #3a3532;
+      margin-bottom: 1.2rem;
+    }
+
+    /* ----- MENU ----- */
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 32px;
+      margin-top: 30px;
+    }
+    .menu-card {
+      background: white;
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.04);
+      transition: var(--transition-smooth);
+      border: 1px solid #ece6de;
+    }
+    .menu-card:hover {
+      transform: translateY(-12px);
+      box-shadow: 0 24px 48px rgba(0,0,0,0.08);
+    }
+    .menu-card img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      transition: var(--transition-smooth);
+    }
+    .menu-card:hover img {
+      transform: scale(1.04);
+    }
+    .menu-body {
+      padding: 22px 20px 26px;
+    }
+    .menu-body h4 {
+      font-size: 1.35rem;
+      font-family: var(--font-serif);
+      margin-bottom: 4px;
+    }
+    .menu-body .price {
+      font-weight: 600;
+      color: var(--rich-accent);
+      font-size: 1.1rem;
+      margin-top: 6px;
+    }
+    .menu-body p {
+      color: #5a5550;
+      font-size: 0.95rem;
+      margin-top: 6px;
+    }
+    .menu-category-title {
+      font-size: 2rem;
+      font-family: var(--font-serif);
+      color: var(--deep-charcoal);
+      margin: 40px 0 16px;
+      border-left: 6px solid var(--warm-gold);
+      padding-left: 16px;
+    }
+
+    /* ----- GALLERY ----- */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 18px;
+    }
+    .gallery-item {
+      overflow: hidden;
+      border-radius: 14px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.06);
+      transition: var(--transition-smooth);
+    }
+    .gallery-item img {
+      width: 100%;
+      height: 240px;
+      object-fit: cover;
+      transition: var(--transition-smooth);
+      display: block;
+    }
+    .gallery-item:hover img {
+      transform: scale(1.08);
+    }
+
+    /* ----- REVIEWS ----- */
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 30px;
+      margin-top: 30px;
+    }
+    .review-card {
+      background: white;
+      padding: 30px 24px;
+      border-radius: 18px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.02);
+      border: 1px solid #e8dfd6;
+      transition: var(--transition-smooth);
+    }
+    .review-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--warm-gold);
+    }
+    .review-card .stars {
+      color: var(--warm-gold);
+      font-size: 1.2rem;
+      margin-bottom: 8px;
+    }
+    .review-card p {
+      font-style: italic;
+      color: #3d3732;
+    }
+    .rating-badge {
+      background: var(--deep-charcoal);
+      color: var(--cream);
+      display: inline-block;
+      padding: 8px 28px;
+      border-radius: 50px;
+      font-size: 1.5rem;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+    .rating-badge i {
+      color: var(--warm-gold);
+      margin-right: 10px;
+    }
+
+    /* ----- RESERVATION & CONTACT ----- */
+    .reservation-form {
+      max-width: 700px;
+      margin: 0 auto;
+      background: white;
+      padding: 40px 48px;
+      border-radius: 28px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.04);
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+    .form-grid .full-width {
+      grid-column: span 2;
+    }
+    .reservation-form input, 
+    .reservation-form select {
+      width: 100%;
+      padding: 14px 18px;
+      border: 1px solid #ddd6cd;
+      border-radius: 40px;
+      font-family: var(--font-sans);
+      background: #fcfaf7;
+      transition: var(--transition-smooth);
+      font-size: 0.95rem;
+    }
+    .reservation-form input:focus,
+    .reservation-form select:focus {
+      outline: none;
+      border-color: var(--warm-gold);
+      box-shadow: 0 0 0 4px rgba(201,168,124,0.15);
+    }
+    .reservation-form .btn {
+      width: 100%;
+      padding: 16px;
+      border: none;
+      font-size: 1rem;
+    }
+
+    .contact-info {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 30px;
+      margin: 30px 0;
+    }
+    .contact-item i {
+      color: var(--warm-gold);
+      font-size: 1.6rem;
+      margin-bottom: 8px;
+    }
+    .map-container {
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.06);
+    }
+    .map-container iframe {
+      width: 100%;
+      height: 280px;
+      border: 0;
+    }
+
+    /* ----- FOOTER ----- */
+    footer {
+      background: var(--deep-charcoal);
+      color: rgba(255,245,235,0.8);
+      padding: 50px 0 30px;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 40px;
+      margin-bottom: 30px;
+    }
+    .footer-logo {
+      font-family: var(--font-serif);
+      font-size: 2rem;
+      color: var(--cream);
+    }
+    .footer-logo span { color: var(--warm-gold); }
+    .social-icons a {
+      color: var(--cream);
+      font-size: 1.3rem;
+      margin-right: 18px;
+      transition: var(--transition-smooth);
+    }
+    .social-icons a:hover { color: var(--warm-gold); }
+    .footer-links a {
+      display: block;
+      color: rgba(255,245,235,0.7);
+      text-decoration: none;
+      margin-bottom: 6px;
+      transition: var(--transition-smooth);
+    }
+    .footer-links a:hover { color: var(--warm-gold); }
+    .footer-bottom {
+      border-top: 1px solid rgba(255,245,235,0.08);
+      padding-top: 24px;
+      text-align: center;
+      font-size: 0.9rem;
+    }
+
+    /* ----- RESPONSIVE ----- */
+    @media (max-width: 992px) {
+      .about-grid { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 768px) {
+      .nav-links { display: none; flex-direction: column; background: var(--deep-charcoal); padding: 20px; border-radius: 12px; position: absolute; top: 70px; right: 20px; width: 200px; gap: 16px; }
+      .nav-links.open { display: flex; }
+      .hamburger { display: flex; }
+      .hero-content h1 { font-size: 3rem; }
+      .form-grid { grid-template-columns: 1fr; }
+      .form-grid .full-width { grid-column: span 1; }
+      .reservation-form { padding: 28px 20px; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .menu-grid { grid-template-columns: 1fr; }
+      .gallery-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 480px) {
+      .hero-content h1 { font-size: 2.2rem; }
+      .hero-btns { flex-direction: column; align-items: center; }
+      .btn { width: 80%; }
+    }
+  </style>
+</head>
+<body>
+  <!-- HEADER -->
+  <header id="header">
+    <div class="container navbar">
+      <div class="logo">Buena <span>Vista</span></div>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#about">About</a></li>
+        <li><a href="#menu">Menu</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#reviews">Reviews</a></li>
+        <li><a href="#reservation">Reserve</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <div class="hamburger" id="hamburger" aria-label="Toggle navigation">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="hero-content">
+      <h1>Buena <span>Vista</span></h1>
+      <p>Restaurant & Bar · Fine Dining in the Heart of NYC</p>
+      <div class="hero-btns">
+        <a href="#reservation" class="btn btn-primary">Reserve a Table</a>
+        <a href="#menu" class="btn btn-outline">View Menu</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" class="section-padding">
+    <div class="container about-grid">
+      <div class="about-image">
+        <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=800&q=80" alt="Elegant dining at Buena Vista" loading="lazy" />
+      </div>
+      <div class="about-text">
+        <h2>Our Story</h2>
+        <p>Nestled in the vibrant heart of New York City, Buena Vista Restaurant & Bar redefines contemporary fine dining. Inspired by the rich culinary traditions of Latin America and the Mediterranean, our menu is a celebration of bold flavors and seasonal ingredients.</p>
+        <p>Every dish is crafted with precision, served in an atmosphere where warm golden light meets deep charcoal elegance. Whether you're savoring a handcrafted cocktail at the bar or indulging in a multi-course tasting, Buena Vista offers an unforgettable epicurean journey.</p>
+        <a href="#menu" class="btn btn-dark" style="margin-top:12px;">Explore our menu</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- MENU -->
+  <section id="menu" class="section-padding" style="background:#f5efe8;">
+    <div class="container">
+      <h2 class="text-center">Menu</h2>
+      <p style="text-align:center; max-width:600px; margin:0 auto 20px;">A curated selection of starters, mains, desserts, and signature cocktails.</p>
+
+      <!-- Starters -->
+      <h3 class="menu-category-title">Starters</h3>
+      <div class="menu-grid">
+        <div class="menu-card"><img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=600&q=80" alt="Tuna tartare" loading="lazy"><div class="menu-body"><h4>Tuna Tartare</h4><p>Avocado, sesame, soy-lime dressing</p><div class="price">$24</div></div></div>
+        <div class="menu-card"><img src="https://images.unsplash.com/photo-1625938144767-32c6ba1893d9?w=600&q=80" alt="Burrata" loading="lazy"><div class="menu-body"><h4>Burrata</h4><p>Heirloom tomatoes, basil, balsamic glaze</p><div class="price">$22</div></div></div>
+        <div class="menu-card"><img src="https://images.unsplash.com/photo-1546548970-71785318a17b?w=600&q=80" alt="Grilled octopus" loading="lazy"><div class="menu-body"><h4>Grilled Octopus</h4><p>Chimichurri, smoked paprika, fingerling potato</p><div class="price">$28</div></div></div>
+      </div>
+
+      <!-- Main Courses -->
+      <h3 class="menu-category-title">Main Courses</h3>
+      <div class="menu-grid">
+        <div class="menu-card"><img src="https://images.unsplash.com/photo-1558030006-450675393462?w=600&q=80" alt="Filet mignon" loading="lazy"><div class="menu-body"><h4>Filet Mignon</h4><p>Herb butter, truffle potato purée, asparagus</p><div class="price">$48</div></div></div>
+        <div class="menu-card"><img src="https://images.unsplash.com/photo-1606787366850-de6330128bfc?w=600&q=80" alt="Pan-seared salmon" loading="lazy"><div class="menu-body"><h4>Pan-Seared Salmon</h4><p>Citrus beurre blanc, wilted spinach, quinoa</p><div class="price">$42</div></div></div>
+        <div class="menu-card"><img src="https://images.unsplash.com/photo-1544025162-d76694265947?w=600&q=80" alt="Mushroom risotto" loading="lazy"><div class="menu-body"><h4>Mushroom Risotto</h4><p>Parmesan, truffle oil, fresh herbs</p><div class="price">$38</div></div></div>
+      </div>
+
+      <!-- Desserts -->
+      <h3 class="menu-category-title">Desserts</h3>
+      <div class="menu-grid">
+        <div class="menu-card"><img src="https://images.unsplash.com/photo-1563805042-7684c019e1cb?w=600&q=80" alt="Chocolate fondant" loading="lazy"><div class="menu-body"><h4>Chocolate Fondant</h4><p>Vanilla bean ice cream, raspberry coulis</p><div class="price">$16</div></div></div>
+        <div class="menu-card"><img src="https://images.unsplash.com/photo-1505253716362-afaea1d3d1af?w=600&q=80" alt="Panna cotta" loading="lazy"><div class="menu-body"><h4>Panna Cotta</h4><p>Passion fruit gel, coconut crumble</p><div class="price">$14</div></div></div>
+        <div class="menu-card"><img src="https://images.unsplash.com/photo-1551024506-0bccd828d307?w=600&q=80" alt="Tiramisu" loading="lazy"><div class="menu-body"><h4>Tiramisu</h4><p>Classic Italian, mascarpone, espresso</p><div class="price">$15</div></div></div>
+      </div>
+
+      <!-- Drinks & Cocktails -->
+      <h3 class="menu-category-title">Drinks & Cocktails</h3>
+      <div class="menu-grid">
+        <div class="menu-card"><img src="https://images.unsplash.com/photo-1551538827-9c037cb4f32a?w=600&q=80" alt="Old fashioned" loading="lazy"><div class="menu-body"><h4>Old Fashioned</h4><p>Bourbon, sugar, bitters, orange zest</p><div class="price">$18</div></div></div>
+        <div class="menu-card"><img src="https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?w=600&q=80" alt="Espresso martini" loading="lazy"><div class="menu-body"><h4>Espresso Martini</h4><p>Vodka, coffee liqueur, fresh espresso</p><div class="price">$17</div></div></div>
+        <div class="menu-card"><img src="https://images.unsplash.com/photo-1621263764928-df1444c5e859?w=600&q=80" alt="Signature margarita" loading="lazy"><div class="menu-body"><h4>Buena Vista Margarita</h4><p>Reposado, agave, lime, smoked salt</p><div class="price">$19</div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section id="gallery" class="section-padding">
+    <div class="container">
+      <h2 class="text-center">Gallery</h2>
+      <div class="gallery-grid">
+        <div class="gallery-item"><img src="https://images.unsplash.com/photo-1552566626-52f8b828add9?w=600&q=80" alt="Dining room" loading="lazy" /></div>
+        <div class="gallery-item"><img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=600&q=80" alt="Restaurant interior" loading="lazy" /></div>
+        <div class="gallery-item"><img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=600&q=80" alt="Plated dish" loading="lazy" /></div>
+        <div class="gallery-item"><img src="https://images.unsplash.com/photo-1544025162-d76694265947?w=600&q=80" alt="Cocktail bar" loading="lazy" /></div>
+        <div class="gallery-item"><img src="https://images.unsplash.com/photo-1600891964092-4316c288032e?w=600&q=80" alt="Chef plating" loading="lazy" /></div>
+        <div class="gallery-item"><img src="https://images.unsplash.com/photo-1558030006-450675393462?w=600&q=80" alt="Steak dish" loading="lazy" /></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- REVIEWS -->
+  <section id="reviews" class="section-padding" style="background:#f5efe8;">
+    <div class="container">
+      <h2 class="text-center">Guest Reviews</h2>
+      <div style="text-align:center; margin: 10px 0 20px;">
+        <span class="rating-badge"><i class="fas fa-star"></i> 4.7 / 5</span>
+        <p style="font-size:1rem; color:#3d3732;">Exceptional · 350+ reviews</p>
+      </div>
+      <div class="reviews-grid">
+        <div class="review-card"><div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div><p>"An absolute gem. The ambiance, the service, and the food are world-class."</p><p style="margin-top:12px; font-weight:500;">— Elena R.</p></div>
+        <div class="review-card"><div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i></div><p>"The best dining experience in NYC. The cocktails are works of art."</p><p style="margin-top:12px; font-weight:500;">— Marcus T.</p></div>
+        <div class="review-card"><div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div><p>"From the moment we walked in, we felt like royalty. Absolutely perfect."</p><p style="margin-top:12px; font-weight:500;">— Sofia K.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESERVATION -->
+  <section id="reservation" class="section-padding">
+    <div class="container">
+      <h2 class="text-center">Reserve a Table</h2>
+      <p style="text-align:center; margin-bottom:30px;">Experience the finest dining. Book your table now.</p>
+      <div class="reservation-form">
+        <form id="reserveForm">
+          <div class="form-grid">
+            <input type="text" placeholder="Full Name" required />
+            <input type="tel" placeholder="Phone" required />
+            <input type="email" placeholder="Email" required />
+            <input type="date" required />
+            <input type="time" required />
+            <select required><option value="">Guests</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5+</option></select>
+            <div class="full-width"><button type="submit" class="btn btn-primary">Reserve Now</button></div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="section-padding" style="background:#f5efe8;">
+    <div class="container">
+      <h2 class="text-center">Visit Us</h2>
+      <div class="contact-info">
+        <div><i class="fas fa-phone-alt"></i><p>+1 212-388-5040</p></div>
+        <div><i class="fas fa-map-pin"></i><p>536 9th Ave, New York, NY 10018</p></div>
+        <div><i class="fas fa-clock"></i><p>Mon–Sun: 5:00 PM – 11:00 PM</p></div>
+      </div>
+      <div class="map-container">
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3022.9!2d-74.0!3d40.75!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89c2599e2f0b6b6b%3A0x6b7f6b7f6b7f6b7f!2s536%209th%20Ave%2C%20New%20York%2C%20NY%2010018!5e0!3m2!1sen!2sus!4v1712345678901" allowfullscreen loading="lazy"></iframe>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div><div class="footer-logo">Buena <span>Vista</span></div><p style="margin-top:10px;">Fine dining · Craft cocktails · NYC</p><div class="social-icons" style="margin-top:14px;"><a href="#"><i class="fab fa-instagram"></i></a><a href="#"><i class="fab fa-facebook"></i></a><a href="#"><i class="fab fa-twitter"></i></a></div></div>
+        <div><h4 style="color:var(--cream);">Quick Links</h4><div class="footer-links"><a href="#menu">Menu</a><a href="#reservation">Reservations</a><a href="#gallery">Gallery</a></div></div>
+        <div><h4 style="color:var(--cream);">Contact</h4><p>+1 212-388-5040</p><p>536 9th Ave, NYC</p></div>
+      </div>
+      <div class="footer-bottom">© 2026 Buena Vista Restaurant & Bar. All rights reserved.</div>
+    </div>
+  </footer>
+
+  <!-- JavaScript -->
+  <script>
+    (function() {
+      // Nav scroll effect
+      const header = document.getElementById('header');
+      window.addEventListener('scroll', () => {
+        header.classList.toggle('scrolled', window.scrollY > 60);
+      });
+
+      // Mobile hamburger
+      const hamburger = document.getElementById('hamburger');
+      const navLinks = document.getElementById('navLinks');
+      hamburger.addEventListener('click', () => {
+        navLinks.classList.toggle('open');
+      });
+
+      // Close mobile menu on link click
+      document.querySelectorAll('.nav-links a').forEach(link => {
+        link.addEventListener('click', () => navLinks.classList.remove('open'));
+      });
+
+      // Reservation form alert (demo)
+      document.getElementById('reserveForm').addEventListener('submit', function(e)
